@@ -1,0 +1,25 @@
+Q6 - PCA on MNIST Digits
+
+Why does 1-NN perform so well on this dataset?
+1-NN got 99.11% accuracy. The MNIST digits dataset is small, clean, and consistent.
+Each digit class has a very recognizable and stable visual pattern — all 7s look like 7s,
+all 0s look like ovals. There is very little variation within each class, so the nearest
+neighbor in pixel space is almost always the correct digit.
+
+Why did 1-NN perform so poorly on the Faces in the Wild dataset?
+Faces are obviously more complicated than digits. Lighting, angle, expression, and background all
+change the pixel values dramatically, even for the same person. Two photos of the same
+person can look completely different, while two different people in similar lighting can
+look similar. Raw pixel distance just doesn't work for faces the way it works for digits.
+
+What does the 2-component PCA scatter plot tell us?
+It gives a rough visual of how the digit classes are arranged in 2D. Some digits like 0
+and 1 tend to cluster away from others, but there is a lot of overlap in the middle.
+It tells us the classes have some separable structure, but 2 components alone is not
+enough for a clean classification — too much information is lost.
+
+How well was the first digit image reconstructed after PCA with 21 components?
+The reconstructed image was clearly recognizable as the same digit. It looked slightly
+softer/blurrier than the original because the fine details stored in the remaining 43
+components were discarded. But the overall shape was preserved, confirming that 21
+components (capturing ~90% of variance) is enough to retain the essential information.

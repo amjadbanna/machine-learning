@@ -1,0 +1,26 @@
+What model would you choose based on these results
+– i.e. was there a clear winner?
+– Was there a clear loser?
+
+
+The winner is Plain Linear Regression and Lasso (alpha = 0.1), they both tied at 0.9316 on the test set.
+
+Lasso alpha=0.1 is the slightly better choice because it matches the same score but also
+removes a useless feature automatically, making the model simpler.
+ 
+Loser: Lasso with alpha=10.0 was the worst, dropping to 0.8869 on the test set.
+Too much penalty forced too many coefficients to shrink, causing underfitting.
+Ridge alpha=10.0 also underperformed compared to lower alpha values for the same reason.
+ 
+Did Lasso alpha=0.1 reduce any coefficients to zero?
+ 
+Yes — it zeroed out the "Singles" feature.
+ 
+This means Lasso decided that singles don't add useful information for predicting runs
+once all the other hitting stats are already included. Singles are the weakest type of
+hit and their contribution to scoring runs is largely already captured by other features
+like Hits and Home Runs.
+ 
+This shows one of Lasso's main advantages: it does automatic feature selection. Instead
+of just shrinking coefficients like Ridge does, it removes the least useful ones entirely,
+which makes the model easier to interpret.

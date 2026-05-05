@@ -1,0 +1,4 @@
+The only model that gave an accuracy score of above 80% is the decision tree model where we had to set a hyper parameter (max_depth=3 and random_state=42) to it and the accuracy of the test set was 81.25% and the accuracy of the training set was 82.61%
+
+
+The dataset is difficult due to GPA + In-State coinciding heavily between completers and non-completers because there is no clear boundary between the two as numerous real-world factors influencing completion have not been captured in the data.

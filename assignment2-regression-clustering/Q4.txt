@@ -1,0 +1,18 @@
+The resulting linear model did not score well - after looking at the data in
+the plot, can you suggest any reasons why it didn’t have a great score?
+
+Looking at the scatter plot, here are multiple reasons why:
+ 
+1. First, Only one feature was used. House price depends on many things — bedrooms, bathrooms,
+   location, condition, waterfront, etc. Using only sqft_living ignores all of that,
+   so the model is missing most of the picture.
+ 
+2. The relationship is not perfectly linear. There is an upward trend but the spread
+   around the line is very wide, especially for larger homes. Prices vary a lot even
+   between homes of the same size.
+ 
+3. There are significant outliers. Some homes are priced far above the trend line
+   (likely luxury or waterfront properties). These pull the line out of position and
+   make predictions less accurate for typical homes.
+ 
+These reasons combined explain why a single-feature linear model struggles here.

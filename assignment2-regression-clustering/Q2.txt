@@ -1,0 +1,32 @@
+– What was final (maximum) depth of the tree?
+
+the max depth of the decision tree is 11, which can be found using dt.get_depth() or visually in the .dot file by counting the levels from the root and going down to the deepest level
+
+- How many pure leaf nodes are there?
+
+
+26 pure leaf nodes can be found as a result of the decision tree splitting until perfectly classified, and for that reason the training set accuracy shows a score of 1.0000 which shows clearly an overfitting.
+
+
+- What is the relationship between the most important feature and
+decision nodes on the tree?
+
+
+Height is the most significant characteristic. It is found in the root of the tree, and probably re-emerges at numerous other decision nodes later on in the tree. The importance score of a feature is the degree to which a feature decreases impurity in all splits it is used in
+
+- Were the results of the DT classifier respectable?
+
+Not really. The DT got 100% on training but only 72.5% on test — a clear sign of overfitting.
+The fully grown tree memorized the training data rather than generalizing.
+
+
+- Were either of the two DT ensemble models sufficiently good?
+
+Yes. Random Forest reached 80% on the test set and Gradient Boosting got 77.5%.
+Both are noticeably better than the plain Decision Tree on unseen data.
+
+
+- what classifier model would you recommend?
+
+Random Forest. It got the best test accuracy (80%) and handles overfitting better than
+a single tree by combining the results of many trees together.

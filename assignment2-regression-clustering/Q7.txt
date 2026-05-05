@@ -1,0 +1,48 @@
+Q7 - Clustering on Toy Dataset
+
+What does the data look like?
+Two large spread-out groupings of points, roughly symmetric around the center.
+The clusters are not tight compact blobs — they are spread over a wide range (~-12 to +12).
+
+How many clusters do you see?
+2 main clusters.
+
+Do you think a clustering algorithm will find them?
+It depends on the algorithm. DBSCAN should handle irregular shapes well if the parameters
+are tuned right. KMeans and Agglomerative assume compact, round shapes so they may struggle
+if the clusters are oddly shaped.
+
+
+Did DBSCAN do a good job with default parameters?
+No. With defaults (eps=0.5, min_samples=5), it found 19 tiny clusters and labeled 399 out
+of 541 points as noise. That is clearly wrong.
+
+What went wrong?
+The default eps=0.5 is way too small for this dataset. The data spans ~24 units across, so
+points in the same cluster are naturally far apart. With such a small eps, DBSCAN can't
+connect them and ends up treating most of the data as noise.
+
+Would changing parameters help?
+Yes, eps needs to be increased to match the actual scale of the data.
+
+How does changing eps and min_samples affect the results?
+- eps=1.0: still too small, produces 6-9 fragments with many noise points
+- eps=2.0: first value to correctly find 2 clusters with 0 noise
+- eps=3.0 and 4.0: also find 2 clusters cleanly
+- eps=5.0: too large, merges both clusters into 1
+- min_samples (3, 5, 7): had almost no effect — the density is uniform enough that
+  the cluster count stays the same regardless of this parameter
+
+Best parameters: eps=3.0, min_samples=5
+
+Comparing KMeans, Agglomerative and DBSCAN:
+
+Silhouette scores:
+DBSCAN (eps=3.0, min_samples=5):-0.1414
+KMeans (n_clusters=2):0.3801
+Agglomerative (n_clusters=2):0.3552
+
+KMeans performed best with a silhouette score of 0.38, followed closely by Agglomerative
+at 0.36. Both correctly divide the data into two meaningful groups.
+
+Best algorithm for this dataset: KMeans.
